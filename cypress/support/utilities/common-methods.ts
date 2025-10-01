@@ -3,3 +3,4 @@ export function getAPIResponse<T = any>(
 ): Cypress.Chainable<Cypress.Response<T>> {
   return cy.request<T>(options);
 }
+

@@ -7,13 +7,23 @@ const basicConfigs = {
   requestTimeout: 5000,
   responseTimeout: 30000,
   screenshotsFolder: "cypress/screenshots",
+  specsPattern: "cypress/e2e/**/*.cy.ts",
+  fixturesFolder: "cypress/fixtures",
+  supportFile: "cypress/support/e2e.ts",
+  videos: true,
   videosFolder: "cypress/videos",
   screenshotOnRunFailure: true,
   trashAssetsBeforeRuns: true,
   defaultBrowser: null,
   viewportHeight: 660,
   viewportWidth: 1000,
-  specPattern: "cypress/e2e/**/*.cy.ts",
+  experimentalSessionAndOrigin: true,
+  retries: {
+    runMode: 2,
+    openMode: 0
+  },
+  //I don't want to run the tests automatically when making any changes
+  watchForFileChanges: false,
 };
 
 export default defineConfig({

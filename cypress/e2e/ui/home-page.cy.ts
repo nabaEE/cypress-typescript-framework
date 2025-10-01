@@ -5,6 +5,8 @@ import { AutomationPracticeUtil } from "../../support/interfaces/interfaces-auto
 
 describe("Verify home page", () => {
   let automationPracticeUtil: AutomationPracticeUtil;
+  const userEmail="nabaghana877@gmail.com";
+  const password="automation";
 
   before("", () => {
     automationPracticeUtil = container.get<AutomationPracticeUtil>(
@@ -13,7 +15,15 @@ describe("Verify home page", () => {
   });
 
   it("verify home page title", () => {
-    cy.visit("/");
+    cy.visit("/login");
+    cy.loginByUi(userEmail, password);
     automationPracticeUtil.verifyHomePage();
   });
+
+  it("verify add to cart functionality", function() {
+    cy.visit("/login");
+    cy.loginByUi(userEmail, password);
+    automationPracticeUtil.verifAddToCart("Rs. 359");
+  })
+
 });
